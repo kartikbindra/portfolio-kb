@@ -13,7 +13,7 @@ const Navbar = () => {
           <img src={kbLogo} alt="App logo" className="h-8 md:h-10 cursor-pointer object-contain" onClick={() => {
             window.location.href = "/";
           }}></img>
-          <ul className="gap-3 text-sm lg:gap-6 lg:text-base whitespace-nowrap text-textPrimary hidden md:flex">
+          <ul className="gap-6 text-textPrimary hidden md:flex">
             <li className="text-md cursor-pointer hover:text-textPrimary">
               <Link to="/">Home</Link>
             </li>
@@ -28,9 +28,6 @@ const Navbar = () => {
             </li>
             <li className="text-md cursor-pointer hover:text-textPrimary">
               <Link to="/blogs">Blogs</Link>
-            </li>
-            <li className="text-md cursor-pointer hover:text-textPrimary">
-              <Link to="/off-hours">Off hours</Link>
             </li>
             <li className="text-md cursor-pointer hover:text-textPrimary">
               <Link to="/contact">Contact Me</Link>
@@ -71,9 +68,6 @@ const Navbar = () => {
               </li>
               <li className="text-md cursor-pointer hover:text-textPrimary">
                 <Link to="/blogs">Blogs</Link>
-              </li>
-              <li className="text-md cursor-pointer hover:text-textPrimary">
-                <Link to="/off-hours">Off hours</Link>
               </li>
             </ul>
           )}

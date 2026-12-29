@@ -1,5 +1,6 @@
 import React from 'react';
 import SkillSet from '../components/SkillProgress';
+import OffHoursCard from '../components/OffHoursCard';
 import { Linkedin, Github, Mail } from "lucide-react";
 import { RiTwitterXLine } from "react-icons/ri";
 import { AiOutlineDiscord } from "react-icons/ai";
@@ -17,6 +18,8 @@ const About = () => {
             <p className="text-lg sm:text-base md:text-lg">I believe in the power of continuous learning and am always exploring new technologies, tools, and frameworks to stay ahead of the curve. My problem-solving approach is data-driven, and I focus on using the right tool for the job to ensure efficiency, scalability, and sustainability in the solutions I create.</p>
 
             <p className="text-lg sm:text-base md:text-lg">As I continue to grow professionally, I’m eager to collaborate on projects that challenge me and push the boundaries of what technology can achieve. I’m also actively looking for opportunities to expand my knowledge in AI, blockchain, and other emerging fields. When I’m not coding, I enjoy reading about tech innovations, participating in hackathons, and mentoring aspiring developers.</p>
+
+            <OffHoursCard />
 
             <p className="text-lg sm:text-base md:text-lg">Feel free to reach out to me for collaborations, freelance work, or just to chat about tech! I’d love to connect.</p>
 
