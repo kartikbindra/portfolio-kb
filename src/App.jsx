@@ -15,6 +15,17 @@ import Publications from './pages/Publications';
 import Blogs from './pages/Blogs';
 import NotFound404 from './pages/404';
 
+const OffHours = lazy(() => import('./pages/OffHours'));
+
+// the colour of the off-hours wall, day or night, for the moment before its code arrives
+const wallColour = () => {
+  try {
+    return localStorage.getItem('kb-sky') === 'night' ? '#121315' : '#fff';
+  } catch {
+    return '#fff';
+  }
+};
+
 // const Home = lazy(() => import('./pages/Home'));
 // const About = lazy(() => import('./pages/About'));
 // const Projects = lazy(() => import('./pages/Projects'));
@@ -30,6 +41,15 @@ const App = () => {
       setLoading(false);
     }, 1500);
   }, []);
+
+  // off hours has its own light, header and footer, and no loader in front of it
+  if (/^\/off-hours(\/|$)/.test(location.pathname)) {
+    return (
+      <Suspense fallback={<div className="min-h-screen" style={{ background: wallColour() }} />}>
+        <OffHours />
+      </Suspense>
+    );
+  }
 
   return loading ? (
     <Loader />
