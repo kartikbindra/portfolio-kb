@@ -14,6 +14,7 @@ import PublicationList from './components/PublicationList';
 import Publications from './pages/Publications';
 import Blogs from './pages/Blogs';
 import NotFound404 from './pages/404';
+import { onOffHours } from './addresses';
 
 const OffHours = lazy(() => import('./pages/OffHours'));
 
@@ -43,7 +44,7 @@ const App = () => {
   }, []);
 
   // off hours has its own light, header and footer, and no loader in front of it
-  if (/^\/off-hours(\/|$)/.test(location.pathname)) {
+  if (onOffHours || /^\/off-hours(\/|$)/.test(location.pathname)) {
     return (
       <Suspense fallback={<div className="min-h-screen" style={{ background: wallColour() }} />}>
         <OffHours />

@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import kbLogo from "../assets/kbLogo.png";
 import { Link } from "react-router-dom";
+import { offHours } from "../addresses";
 
 const Footer = () => {
     return (
@@ -32,7 +33,7 @@ const Footer = () => {
                     <div className="flex flex-col justify-center items-center text-textSecondary text-xs mt-4 mb-4 tracking-[0em] font-light w-full">
                         <p className="text-nowrap">Built with ♡ | © {new Date().getFullYear()} Kartik Bindra </p>
                         <p className="text-nowrap">Find more of my projects on <a href="https://www.github.com/kartikbindra" className="text-textPrimary">Github</a></p>
-                        <p className="text-nowrap">and more of me in <Link to="/off-hours" className="text-textPrimary">Off hours</Link></p>
+                        <p className="text-nowrap">and more of me in <Link to={offHours} className="text-textPrimary">Off hours</Link></p>
                     </div>
                     <div>BINDRA</div>
                 </div>
@@ -41,7 +42,7 @@ const Footer = () => {
                     <div className="flex flex-col justify-center items-center text-textSecondary text-xs  mt-2 mb-4 tracking-[0em] font-light w-full">
                         <p className="text-nowrap">Built with ♡ | © {new Date().getFullYear()} Kartik Bindra </p>
                         <p className="text-nowrap">Find more of my projects on <a href="https://www.github.com/kartikbindra" className="text-textPrimary">Github</a></p>
-                        <p className="text-nowrap">and more of me in <Link to="/off-hours" className="text-textPrimary">Off hours</Link></p>
+                        <p className="text-nowrap">and more of me in <Link to={offHours} className="text-textPrimary">Off hours</Link></p>
                     </div>
                 <div className="flex justify-center text-6xl md:text-9xl font-bold w-full translate-y-1 h-10 overflow-hidden gap-6 -tracking-[0.02em]">
                     <div>KARTIK</div>

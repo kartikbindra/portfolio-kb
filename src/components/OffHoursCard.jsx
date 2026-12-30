@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { offHours } from '../addresses';
 import readingData from '../data/offHours/reading.json';
 
 const media = (path) => `${process.env.PUBLIC_URL}/media/${path}`;
@@ -10,12 +11,12 @@ const names = reading.map((book) => book.title);
 const nowReading = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
 const book = reading[0] || readingData.items.find((b) => b.shelf === 'read') || readingData.items[0];
 
-// The door to /off-hours: a book, a record and a drawing, one for each room. Light comes in when you point at it.
+// The door to off hours: a book, a record and a drawing, one for each room. Light comes in when you point at it.
 const OffHoursCard = () => {
   const move = 'absolute transition-transform duration-500 ease-out motion-reduce:transition-none';
   return (
     <Link
-      to="/off-hours"
+      to={offHours}
       className="group relative isolate overflow-hidden rounded-2xl border border-white/10 flex flex-wrap items-center gap-8 p-6 md:p-8 transition-colors duration-500 hover:border-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
     >
       {/* sun through a window, as in the rooms themselves */}

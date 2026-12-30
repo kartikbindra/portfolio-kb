@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/off-hours/:room*",
+      "has": [{ "type": "host", "value": "(.*\\.)?kartikbindra\\.in" }],
+      "destination": "https://off-hours.kartikbindra.in/:room*",
+      "permanent": false
+    }
+  ]
+}

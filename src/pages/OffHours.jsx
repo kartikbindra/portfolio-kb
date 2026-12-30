@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, NavLink, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { rooms, site } from '../addresses';
 import kbLogo from '../assets/kbLogo.png';
 import '../components/offHours/offHours.css';
 import Creating from '../components/offHours/Creating';
@@ -55,7 +56,7 @@ const Dock = ({ player, hidden, onBack }) => {
 
 const OffHours = () => {
   const { pathname } = useLocation(), navigate = useNavigate();
-  const index = ROOMS.findIndex((r) => r.id === pathname.split('/')[2]), room = ROOMS[index];
+  const index = ROOMS.findIndex((r) => r.id === pathname.slice(rooms.length).split('/')[1]), room = ROOMS[index];
   const [night, setNight] = useState(() => saved.get('kb-sky') === 'night');
   const [player] = useState(createPlayer);
   const playing = useSyncExternalStore(player.subscribe, () => player.get().on);
@@ -96,10 +97,10 @@ const OffHours = () => {
     return { reading: editor('reading', 'Add a book'), listening: editor('listening', 'Add a song'), creating: editor('creating', 'Add a piece') };
   }, [editing, change]);
 
-  if (!room) return <Navigate to="/off-hours/reading" replace />;
+  if (!room) return <Navigate to={`${rooms}/reading`} replace />;
 
   const toRecordPlayer = () => {
-    if (room.id !== 'listening') navigate('/off-hours/listening');
+    if (room.id !== 'listening') navigate(`${rooms}/listening`);
     else window.scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' });
   };
 
@@ -108,12 +109,12 @@ const OffHours = () => {
       <Scene night={night} index={index} />
 
       <header>
-        <Link className="logo" to="/"><img src={kbLogo} alt="Kartik Bindra, home" width="66" height="39" /></Link>
+        <Link className="logo" to={`${site}/`}><img src={kbLogo} alt="Kartik Bindra, home" width="66" height="39" /></Link>
         <nav className="site" aria-label="Site">
-          <Link to="/about">About</Link>
-          <Link to="/projects">Projects</Link>
-          <Link to="/publications">Publications</Link>
-          <Link to="/blogs">Blogs</Link>
+          <Link to={`${site}/about`}>About</Link>
+          <Link to={`${site}/projects`}>Projects</Link>
+          <Link to={`${site}/publications`}>Publications</Link>
+          <Link to={`${site}/blogs`}>Blogs</Link>
         </nav>
         <div className="tools">
           {Editor && <button type="button" className="tool edit" aria-pressed={editing} aria-label={editing ? 'Stop editing' : 'Edit this page'} title={editing ? 'Stop editing' : 'Edit this page'} onClick={() => setEditing(!editing)}><Icon name="edit" /></button>}
@@ -121,7 +122,7 @@ const OffHours = () => {
         </div>
         <nav className="switch" aria-label="Off hours">
           <i aria-hidden="true" />
-          {ROOMS.map((r) => <NavLink key={r.id} to={`/off-hours/${r.id}`}>{r.name}</NavLink>)}
+          {ROOMS.map((r) => <NavLink key={r.id} to={`${rooms}/${r.id}`}>{r.name}</NavLink>)}
         </nav>
       </header>
 
